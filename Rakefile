@@ -19,7 +19,8 @@ task :push do
 end
 
 task :run do
-  puts 'run'
+  system 'go build -o kownloader'
+  system 'KOWNLOADER_DEBUG=1 ./kownloader -gui'
 end
 
 task :docker do

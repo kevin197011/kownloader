@@ -11,6 +11,7 @@ import (
 	"path/filepath"
 
 	"kownloader/internal/downloader"
+	"kownloader/internal/logger"
 	"kownloader/internal/parser"
 
 	"fyne.io/fyne/v2"
@@ -23,6 +24,12 @@ import (
 
 // runGUI starts the GUI application
 func runGUI() {
+	// Enable debug logging for GUI mode (can be controlled via environment variable)
+	if os.Getenv("KOWNLOADER_DEBUG") == "1" || os.Getenv("KOWNLOADER_DEBUG") == "true" {
+		logger.SetDebug(true)
+		logger.Debug("Debug logging enabled for GUI mode")
+	}
+
 	myApp := app.NewWithID("com.kownloader.app")
 
 	// Set application icon
@@ -160,8 +167,10 @@ func runGUI() {
 			}()
 
 			// Create downloader
+			logger.Debugf("Creating downloader for platform: %s", currentPlatform)
 			dl, err := downloader.New(currentPlatform)
 			if err != nil {
+				logger.Errorf("Failed to create downloader: %v", err)
 				fyne.Do(func() {
 					statusLabel.SetText(fmt.Sprintf("❌ 错误: %v", err))
 					dialog.ShowError(err, myWindow)
@@ -175,14 +184,18 @@ func runGUI() {
 			})
 
 			// Download video
+			logger.Debugf("Starting download: URL=%s, OutputDir=%s", currentURL, currentOutputDir)
 			filename, err := dl.Download(currentURL, currentOutputDir)
 			if err != nil {
+				logger.Errorf("Download failed: %v", err)
 				fyne.Do(func() {
 					statusLabel.SetText(fmt.Sprintf("❌ 下载失败: %v", err))
 					dialog.ShowError(fmt.Errorf("下载失败: %v", err), myWindow)
 				})
 				return
 			}
+
+			logger.Infof("Download successful: %s", filename)
 
 			fyne.Do(func() {
 				progressBar.SetValue(1.0)

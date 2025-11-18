@@ -24,7 +24,7 @@ func New(platform parser.Platform) (Downloader, error) {
 	case parser.PlatformDouyin:
 		return nil, fmt.Errorf("douyin downloader not implemented yet")
 	case parser.PlatformYouTube:
-		return nil, fmt.Errorf("youtube downloader not implemented yet")
+		return NewYouTubeDownloader(), nil
 	case parser.PlatformBilibili:
 		return nil, fmt.Errorf("bilibili downloader not implemented yet")
 	default:
