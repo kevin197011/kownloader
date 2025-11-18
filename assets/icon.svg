@@ -1,0 +1,36 @@
+<!-- Copyright (c) 2025 kk -->
+<!-- This software is released under the MIT License. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- Background circle with gradient -->
+  <defs>
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="iconGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f093fb;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#f5576c;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background circle -->
+  <circle cx="128" cy="128" r="120" fill="url(#bgGradient)" stroke="#fff" stroke-width="4"/>
+
+  <!-- Video play icon (triangle) -->
+  <path d="M 100 80 L 100 176 L 176 128 Z" fill="url(#iconGradient)" opacity="0.9"/>
+
+  <!-- Download arrow -->
+  <g transform="translate(128, 180)">
+    <!-- Arrow shaft -->
+    <line x1="0" y1="-20" x2="0" y2="20" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+    <!-- Arrow head -->
+    <path d="M -8 12 L 0 20 L 8 12" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Decorative dots -->
+  <circle cx="80" cy="60" r="6" fill="#fff" opacity="0.6"/>
+  <circle cx="176" cy="60" r="6" fill="#fff" opacity="0.6"/>
+  <circle cx="80" cy="196" r="6" fill="#fff" opacity="0.6"/>
+  <circle cx="176" cy="196" r="6" fill="#fff" opacity="0.6"/>
+</svg>
+
